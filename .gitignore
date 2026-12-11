@@ -52,6 +52,12 @@ coverage.xml
 .pytest_cache/
 cover/
 
+# Test execution results
+test-results/
+
+# Test reports
+reports/
+
 # Translations
 *.mo
 *.pot
