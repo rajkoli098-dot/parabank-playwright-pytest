@@ -57,7 +57,8 @@ test-results/
 
 # Test reports
 reports/
-
+report.html
+assets/
 # Translations
 *.mo
 *.pot
