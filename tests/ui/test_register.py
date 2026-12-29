@@ -25,4 +25,10 @@ def test_tc_reg_02_empty_form(page: Page):
     register_page.click_register_link()
     expect(register_page.heading).to_be_visible()
     register_page.click_register_button()
-    register_page.errors_received(10, ["First name is required.", "Last name is required.", "Address is required.", "City is required.", "State is required.", "Zip Code is required.", "Social Security Number is required.", "Username is required.", "Password is required.", "Password confirmation is required."])
+    total_errors = register_page.error_messages_rows
+    expect(total_errors).to_have_count(10)
+    expected_error_text = ["First name is required.", "Last name is required.", "Address is required.",
+                           "City is required.", "State is required.", "Zip Code is required.",
+                           "Social Security Number is required.", "Username is required.", "Password is required.",
+                           "Password confirmation is required."]
+    expect(total_errors).to_have_text(expected_error_text)
