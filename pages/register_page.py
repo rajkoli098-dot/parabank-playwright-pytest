@@ -1,4 +1,6 @@
 from playwright.sync_api import Page
+from utils.data_factory import Customer
+
 
 class RegisterPage:
 
@@ -18,6 +20,27 @@ class RegisterPage:
         self.password = page.locator("//input[@name='customer.password']")
         self.confirm_password = page.locator("//input[@name='repeatedPassword']")
         self.register_button = page.get_by_role("button", name="Register")
+        self.welcome_username = page.locator("//h1[@class='title']")
+        self.message_successful = page.locator("//h1[@class='title']/following-sibling::p")
+
+    def click_register_link(self):
+        self.register_link.click()
+
+    def fill_form(self, customer: Customer):
+        self.first_name.fill(customer.first_name)
+        self.last_name.fill(customer.last_name)
+        self.address.fill(customer.street)
+        self.city.fill(customer.city)
+        self.state.fill(customer.state)
+        self.zip_code.fill(customer.zip_code)
+        self.phone.fill(customer.phone)
+        self.ssn.fill(customer.ssn)
+        self.username.fill(customer.username)
+        self.password.fill(customer.password)
+        self.confirm_password.fill(customer.password)
+
+    def click_register_button(self):
+        self.register_button.click()
 
     
 
