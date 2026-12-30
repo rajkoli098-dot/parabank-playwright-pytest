@@ -27,7 +27,7 @@ class RegisterPage:
     def click_register_link(self):
         self.register_link.click()
 
-    def fill_form(self, customer: Customer):
+    def fill_form(self, customer: Customer, confirm: str | None = None):
         self.first_name.fill(customer.first_name)
         self.last_name.fill(customer.last_name)
         self.address.fill(customer.street)
@@ -38,7 +38,10 @@ class RegisterPage:
         self.ssn.fill(customer.ssn)
         self.username.fill(customer.username)
         self.password.fill(customer.password)
-        self.confirm_password.fill(customer.password)
+        if confirm is None:
+            self.confirm_password.fill(customer.password)
+        else:
+            self.confirm_password.fill(confirm)
 
     def click_register_button(self):
         self.register_button.click()
