@@ -55,6 +55,7 @@ def test_login_06_logout_ends_the_session(page: Page):
     page.goto("https://parabank.parasoft.com/parabank/overview.htm")
     expect(account_overview.heading).not_to_be_visible()
     expect(account_overview.account_table).not_to_be_visible()
+    expect(login_page.username).to_be_visible()
 
 def test_login_07_spaces_around_the_username(page: Page):
     login_page = LoginPage(page)

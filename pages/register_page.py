@@ -1,4 +1,4 @@
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
 from utils.data_factory import Customer
 
 
@@ -45,15 +45,3 @@ class RegisterPage:
 
     def click_register_button(self):
         self.register_button.click()
-
-    def errors_received(self, error_count=10, expected_error_text=None):
-        if expected_error_text is None:
-            expected_error_text = []
-        total_errors = self.error_messages_rows
-        expect(total_errors).to_have_count(error_count)
-        expect(total_errors).to_have_text(expected_error_text)
-
-
-    
-
-
