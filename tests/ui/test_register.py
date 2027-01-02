@@ -70,36 +70,23 @@ def test_tc_reg_04_username_taken(page: Page):
     expected_error_text = ["This username already exists."]
     expect(total_errors).to_have_text(expected_error_text)
 
-def test_tc_reg_05_first_account_and_balance(page: Page):
+def test_tc_reg_05_first_account_and_balance(page: Page, new_user):
     login_page = LoginPage(page)
-    register_page = RegisterPage(page)
-    customer = new_customer()
     login_page.open()
     account_overview = AccountsOverviewPage(page)
-    register_page.click_register_link()
-    expect(register_page.heading).to_be_visible()
-    register_page.fill_form(customer)
-    register_page.click_register_button()
-    expect(register_page.welcome_username).to_have_text(f"Welcome {customer.username}")
     account_overview.click_accounts_overview_link()
     expect(account_overview.heading).to_be_visible()
     expect(account_overview.accounts_row).to_have_count(1)
     expect(account_overview.balance_row).to_have_text(re.compile(r"^\$\d+\.\d{2}$"))
     expect(account_overview.total_balance).to_have_text(re.compile(r"^\$\d+\.\d{2}$"))
 
-def test_tc_reg_06_register_new_login_works(page: Page):
+def test_tc_reg_06_register_new_login_works(page: Page, new_user):
     login_page = LoginPage(page)
-    register_page = RegisterPage(page)
-    customer = new_customer()
     base_page = BasePage(page)
     account_overview = AccountsOverviewPage(page)
     login_page.open()
-    register_page.click_register_link()
-    expect(register_page.heading).to_be_visible()
-    register_page.fill_form(customer)
-    register_page.click_register_button()
     base_page.logout()
-    login_page.login(customer.username, customer.password)
+    login_page.login(new_user.username, new_user.password)
     expect(account_overview.heading).to_be_visible()
     expect(account_overview.accounts_row).to_have_count(1)
 
